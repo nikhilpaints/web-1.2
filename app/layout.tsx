@@ -130,12 +130,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
         />
-        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NDFPRCDW"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+        <Script
+  src="https://www.googletagmanager.com/gtag/js?id=<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NDFPRCDW"></script> <script>   window.dataLayer = window.dataLayer || [];   function gtag(){dataLayer.push(arguments);}   gtag('js', new Date()); </script>"
+  strategy="afterInteractive"
+/>
+
+<Script id="google-analytics" strategy="afterInteractive">
+  {`
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NDFPRCDW"></script> <script>   window.dataLayer = window.dataLayer || [];   function gtag(){dataLayer.push(arguments);}   gtag('js', new Date()); </script>');
+  `}
+</Script>
       </body>
     </html>
   );
